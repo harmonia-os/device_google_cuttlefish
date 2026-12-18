@@ -1,0 +1,1 @@
+# Harmonia keeps Cuttlefish's vendor partitions whole; see proprietary-firmware.txt.

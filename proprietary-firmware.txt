@@ -1,0 +1,13 @@
+# Stock images kept as they are, from aosp_cf_x86_64_only_phone (cvd fetch).
+# Harmonia builds system and init_boot.
+
+# Kernel and vendor ramdisk
+boot.img;AB
+vendor_boot.img;AB
+
+# Logical partitions in super
+odm.img;AB
+odm_dlkm.img;AB
+system_dlkm.img;AB
+vendor.img;AB
+vendor_dlkm.img;AB
