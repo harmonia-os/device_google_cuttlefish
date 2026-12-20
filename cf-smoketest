@@ -54,4 +54,17 @@ done
 hwc_out=$(/system/bin/hwc-drm-ctl status 2>&1 || true)
 while IFS= read -r line; do echo "<3>  hwc: $line"; done <<< "$hwc_out"
 check "hwc-drm-bridge Composer3" 'case "$hwc_out" in *backend=aidl-composer3*) true ;; *) false ;; esac'
+for _i in 1 2 3 4 5 6 7 8 9 10; do
+	[ -S /run/harmonia-audio.sock ] && [ -S /run/harmonia-hal.sock ] && [ -S /run/harmonia-net.sock ] && break
+	/usr/bin/sleep 0.2
+done
+aud_out=$(/system/bin/harmonia-audio-ctl status 2>&1 || true)
+while IFS= read -r line; do echo "<3>  audio: $line"; done <<< "$aud_out"
+check "harmonia-audiod bridge" 'case "$aud_out" in *backend=*) true ;; *) false ;; esac'
+hal_out=$(/system/bin/harmonia-hal-ctl status 2>&1 || true)
+while IFS= read -r line; do echo "<3>  hal: $line"; done <<< "$hal_out"
+check "harmonia-hald (health+sensors)" 'case "$hal_out" in *"health=1"*"sensors=1"*) true ;; *) false ;; esac'
+net_out=$(/system/bin/harmonia-net-ctl status 2>&1 || true)
+while IFS= read -r line; do echo "<3>  net: $line"; done <<< "$net_out"
+check "harmonia-netd (bt_hci+ifaces)" 'case "$net_out" in *"bt_hci=1"*) true ;; *) false ;; esac'
 [ $fail = 0 ] && echo "<3>[SMOKETEST] PASS" || echo "<3>[SMOKETEST] FAIL"
