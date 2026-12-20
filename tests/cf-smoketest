@@ -67,4 +67,28 @@ check "harmonia-hald (health+sensors)" 'case "$hal_out" in *"health=1"*"sensors=
 net_out=$(/system/bin/harmonia-net-ctl status 2>&1 || true)
 while IFS= read -r line; do echo "<3>  net: $line"; done <<< "$net_out"
 check "harmonia-netd (bt_hci+ifaces)" 'case "$net_out" in *"bt_hci=1"*) true ;; *) false ;; esac'
+for _i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do
+	[ -S /run/sway/wayland-1 ] && break
+	/usr/bin/sleep 0.25
+done
+sway_sock=$(echo /run/sway/sway-ipc.*.sock)
+sway_out=""
+if [ -S "$sway_sock" ]; then
+	sway_out=$(SWAYSOCK="$sway_sock" /usr/bin/swaymsg -t get_outputs 2>&1 || true)
+fi
+if [ -z "$sway_out" ] && [ -f /run/sway/sway.log ]; then
+	while IFS= read -r line; do echo "<3>  swaylog: $line"; done < /run/sway/sway.log
+	echo "<3>  dri: $(ls -laZ /dev/dri/ 2>&1 | tr '\n' ' ')"
+	for fd in /proc/[0-9]*/fd/*; do
+		tgt=$(readlink "$fd" 2>/dev/null || true)
+		case "$tgt" in /dev/dri/card*)
+			pid=${fd#/proc/}; pid=${pid%%/*}
+			cmd=$(tr '\0' ' ' < "/proc/$pid/cmdline" 2>/dev/null || true)
+			echo "<3>  dri-holder: pid=$pid tgt=$tgt cmd=$cmd"
+		;; esac
+	done
+fi
+echo "<3>  sway: sock=$sway_sock wayland=$(ls /run/sway/wayland-* 2>/dev/null || echo none)"
+check "seatd running" 'running seatd'
+check "sway compositor + output" '[ -S /run/sway/wayland-1 ] && case "$sway_out" in *\"active\":\ true*) true ;; *) false ;; esac'
 [ $fail = 0 ] && echo "<3>[SMOKETEST] PASS" || echo "<3>[SMOKETEST] FAIL"

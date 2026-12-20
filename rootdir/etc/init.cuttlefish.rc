@@ -1,3 +1,16 @@
+service seatd /usr/bin/seatd -g root
+    class main
+    user root
+    group root input graphics
+    capabilities DAC_OVERRIDE DAC_READ_SEARCH CHOWN FOWNER SYS_ADMIN SYS_TTY_CONFIG
+
+service sway /system/bin/harmonia-sway-launch
+    class main
+    user root
+    group root input graphics
+    capabilities DAC_OVERRIDE DAC_READ_SEARCH
+    disabled
+
 service smoketest /system/bin/cf-smoketest
     class main
     user root
@@ -5,8 +18,13 @@ service smoketest /system/bin/cf-smoketest
     oneshot
     disabled
 
+on property:sys.boot_completed=1
+    wait /run/harmonia-display.sock 5
+    stop vendor.hwcomposer-3
+    start sway
+
 on property:sys.boot_completed=1 && property:ro.boot.harmonia.smoketest=1
     start smoketest
 
-on boot && property:ro.boot.harmonia.smoketest=1
+on boot
     setprop sys.boot_completed 1

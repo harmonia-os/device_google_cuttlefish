@@ -1,0 +1,21 @@
+#!/bin/bash
+export HOME=/root
+export PATH=/usr/bin:/system/bin
+export XDG_RUNTIME_DIR=/run/sway
+export LIBSEAT_BACKEND=seatd
+export LIBSEAT_LOGLEVEL=debug
+export SEATD_SOCK=/run/seatd.sock
+export WLR_RENDERER=pixman
+export WLR_LIBINPUT_NO_DEVICES=1
+export XKB_DEFAULT_LAYOUT=us
+
+/usr/bin/mkdir -p /run/sway /tmp
+/usr/bin/chmod 0700 /run/sway
+
+for _i in $(/usr/bin/seq 1 50); do
+    [ -S /run/seatd.sock ] && break
+    /usr/bin/sleep 0.1
+done
+/usr/bin/sleep 0.5
+
+exec /usr/bin/sway -c /system/etc/sway/config >> /run/sway/sway.log 2>&1

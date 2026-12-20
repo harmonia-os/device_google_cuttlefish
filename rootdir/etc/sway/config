@@ -1,0 +1,4 @@
+# Harmonia OS Sway configuration for Cuttlefish
+output * bg #1e2430 solid_color
+default_border pixel 2
+exec /usr/bin/foot
