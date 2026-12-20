@@ -16,4 +16,4 @@ bar {
     }
 }
 
-exec /usr/bin/foot -f "DejaVu Sans Mono:size=13" /usr/bin/bash -c "printf '\n  Harmonia OS (Wayland + Sway + Bionic)\n  Kernel: %s\n  SELinux: Enforcing\n\n' \"\$(/usr/bin/uname -sr)\"; exec /usr/bin/bash"
+exec /usr/bin/foot -f "DejaVu Sans Mono:size=13" /usr/bin/bash -lc "printf '\n  Harmonia OS (Wayland + Sway + Bionic)\n  Kernel: %s\n  SELinux: Enforcing\n\n' \"\$(/usr/bin/uname -sr)\"; exec /usr/bin/bash -l"

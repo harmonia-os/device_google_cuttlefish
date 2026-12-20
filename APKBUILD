@@ -15,6 +15,4 @@ package() {
 	install -Dm644 "$startdir/rootdir/etc/sway/config" "$pkgdir/system/etc/sway/config"
 	install -Dm755 "$startdir/rootdir/bin/harmonia-sway-launch" "$pkgdir/system/bin/harmonia-sway-launch"
 	install -Dm755 "$startdir/tests/cf-smoketest" "$pkgdir/system/bin/cf-smoketest"
-	mkdir -p "$pkgdir/usr/bin"
-	ln -s bash "$pkgdir/usr/bin/sh"
 }
