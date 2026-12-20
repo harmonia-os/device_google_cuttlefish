@@ -1,4 +1,19 @@
 # Harmonia OS Sway configuration for Cuttlefish
+font pango:DejaVu Sans 12
 output * bg #1e2430 solid_color
-default_border pixel 2
-exec /usr/bin/foot
+default_border pixel 3
+gaps inner 12
+
+bar {
+    position top
+    font pango:DejaVu Sans Mono 11
+    status_command while true; do echo "Harmonia OS | $(/usr/bin/uname -r) | $(/usr/bin/date '+%H:%M:%S')"; /usr/bin/sleep 2; done
+    colors {
+        statusline #e5e9f0
+        background #2e3440
+        focused_workspace #88c0d0 #4c566a #eceff4
+        inactive_workspace #3b4252 #2e3440 #d8dee9
+    }
+}
+
+exec /usr/bin/foot -f "DejaVu Sans Mono:size=13" /usr/bin/bash -c "printf '\n  Harmonia OS (Wayland + Sway + Bionic)\n  Kernel: %s\n  SELinux: Enforcing\n\n' \"\$(/usr/bin/uname -sr)\"; exec /usr/bin/bash"

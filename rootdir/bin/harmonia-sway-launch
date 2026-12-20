@@ -1,5 +1,6 @@
 #!/bin/bash
 export HOME=/root
+export XDG_CACHE_HOME=/tmp
 export PATH=/usr/bin:/system/bin
 export XDG_RUNTIME_DIR=/run/sway
 export LIBSEAT_BACKEND=seatd
