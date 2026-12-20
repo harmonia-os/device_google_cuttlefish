@@ -18,6 +18,13 @@ mounted() {
 	done < /proc/mounts
 	return 1
 }
+has_line() {
+	local line
+	while IFS= read -r line; do
+		[ "$line" = "$2" ] && return 0
+	done < "$1"
+	return 1
+}
 read -r -d '' init1 < /proc/1/cmdline
 enforce=
 read -r enforce < /sys/fs/selinux/enforce 2>/dev/null || true
@@ -33,6 +40,11 @@ check "ueventd running" 'running ueventd'
 check "servicemanager running" 'running servicemanager'
 check "vndservicemanager running" 'running vndservicemanager'
 check "linkerconfig generated" '[ -s /linkerconfig/ld.config.txt ]'
+check "linkerconfig vendor namespace" 'has_line /linkerconfig/ld.config.txt "[vendor]"'
+check "framework VINTF manifest" '[ -s /system/etc/vintf/manifest.xml ]'
+vout=$(/system/bin/vintf-check 2>&1); vrc=$?
+while IFS= read -r line; do echo "<3>  vintf: $line"; done <<< "$vout"
+check "VINTF compatibility" '[ $vrc = 0 ]'
 check "apex-info-list written" '[ -e /apex/apex-info-list.xml ]'
 check "property area" '[ -e /dev/__properties__/property_info ]'
 [ $fail = 0 ] && echo "<3>[SMOKETEST] PASS" || echo "<3>[SMOKETEST] FAIL"
