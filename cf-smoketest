@@ -22,7 +22,9 @@ read -r -d '' init1 < /proc/1/cmdline
 check "PID 1 is /system/bin/init" '[ "$init1" = /system/bin/init ]'
 check "/ is the ext4 system partition" 'mounted / ext4'
 check "/vendor mounted" 'mounted /vendor erofs || mounted /vendor ext4'
-if mounted /data f2fs || mounted /data ext4; then echo "<3>  ok   /data mounted"; else echo "<3>  skip /data (fileencryption needs vold, not ported yet)"; fi
+check "/data mounted" 'mounted /data f2fs || mounted /data ext4'
+check "vold running" 'running vold'
+check "keystore2 running" 'running keystore2'
 check "binderfs" '[ -e /dev/binderfs/binder ]'
 check "ueventd running" 'running ueventd'
 check "servicemanager running" 'running servicemanager'
