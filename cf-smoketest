@@ -47,4 +47,11 @@ while IFS= read -r line; do echo "<3>  vintf: $line"; done <<< "$vout"
 check "VINTF compatibility" '[ $vrc = 0 ]'
 check "apex-info-list written" '[ -e /apex/apex-info-list.xml ]'
 check "property area" '[ -e /dev/__properties__/property_info ]'
+for _i in 1 2 3 4 5 6 7 8 9 10; do
+	[ -S /run/hwc-drm-bridge.sock ] && break
+	/usr/bin/sleep 0.2
+done
+hwc_out=$(/system/bin/hwc-drm-ctl status 2>&1 || true)
+while IFS= read -r line; do echo "<3>  hwc: $line"; done <<< "$hwc_out"
+check "hwc-drm-bridge Composer3" 'case "$hwc_out" in *backend=aidl-composer3*) true ;; *) false ;; esac'
 [ $fail = 0 ] && echo "<3>[SMOKETEST] PASS" || echo "<3>[SMOKETEST] FAIL"
