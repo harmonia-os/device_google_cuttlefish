@@ -1,7 +1,7 @@
 service smoketest /system/bin/cf-smoketest
     class main
     user root
-    group root
+    group root readproc
     oneshot
     disabled
 

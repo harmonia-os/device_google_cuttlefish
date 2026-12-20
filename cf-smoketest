@@ -19,7 +19,10 @@ mounted() {
 	return 1
 }
 read -r -d '' init1 < /proc/1/cmdline
+enforce=
+read -r enforce < /sys/fs/selinux/enforce 2>/dev/null || true
 check "PID 1 is /system/bin/init" '[ "$init1" = /system/bin/init ]'
+check "SELinux enforcing" '[ "$enforce" = 1 ]'
 check "/ is the ext4 system partition" 'mounted / ext4'
 check "/vendor mounted" 'mounted /vendor erofs || mounted /vendor ext4'
 check "/data mounted" 'mounted /data f2fs || mounted /data ext4'
